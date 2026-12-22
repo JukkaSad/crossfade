@@ -28,3 +28,6 @@ cp -R Crossfade.app /Applications/           # optional install
 ## Known limits
 Beat sync adds ~2 s latency and changes pitch with speed (varispeed); it matches tempo only, not beat phase.
 The app is ad-hoc signed, so macOS may re-ask for permission after a rebuild.
+
+## License
+MIT, see [LICENSE](LICENSE).
