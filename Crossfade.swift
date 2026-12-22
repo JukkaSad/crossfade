@@ -346,7 +346,9 @@ final class MixEngine {
             let st = AudioHardwareCreateProcessTap(desc, &tap)
             if st != noErr { stop(); throw EngineError(msg: "CreateProcessTap failed (\(st)) for \(bid)") }
             taps.append((tap, bid, desc))
-            tapList.append([kAudioSubTapUIDKey: desc.uuid.uuidString, kAudioSubTapDriftCompensationKey: true])
+            // No drift compensation: it resamples each tap against an estimated clock rate, and an idle tap (no audio
+            // from that deck) gives a wandering estimate that shows up as pitch fluctuation on the other deck.
+            tapList.append([kAudioSubTapUIDKey: desc.uuid.uuidString, kAudioSubTapDriftCompensationKey: false])
         }
         var subs: [[String: Any]] = [[kAudioSubDeviceUIDKey: outUID]]
         if let m = monUID { subs.append([kAudioSubDeviceUIDKey: m, kAudioSubDeviceDriftCompensationKey: true]) }
